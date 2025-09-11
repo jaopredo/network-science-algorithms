@@ -1,15 +1,17 @@
 import networkx as nx
 from erdos_reyni_network import ErdosReyniNetwork
 from uniform_anexation import UniformAnexation
+from preferential_anexation import PreferentialAnexation
 from utils import draw_graph
 import matplotlib.pyplot as plt
 import os
+
 
 def main():
     graph = ErdosReyniNetwork(4, p=1)
     graph.generate()
 
-    new_graph = UniformAnexation(graph, 3000, 4)
+    new_graph = PreferentialAnexation(graph, 1000, 4)
     new_graph.run()
 
     draw_graph(
